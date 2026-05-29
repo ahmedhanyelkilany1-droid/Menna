@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لـ منه 🤍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Cairo", sans-serif;
+    }body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #111827, #1e293b);
+  overflow-x: hidden;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 4s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 28px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  animation: fadeIn 1.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #cbd5e1;
+  margin-bottom: 35px;
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.message {
+  text-align: right;
+  line-height: 2.1;
+  font-size: 1.08rem;
+  color: #f8fafc;
+  background: rgba(255,255,255,0.04);
+  border-radius: 20px;
+  padding: 25px;
+}
+
+.highlight {
+  color: #fda4af;
+  font-weight: bold;
+}
+
+.heart {
+  font-size: 2.2rem;
+  margin: 20px 0;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+button {
+  margin-top: 30px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 999px;
+  background: white;
+  color: #111827;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-weight: bold;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.hidden-message {
+  display: none;
+  margin-top: 25px;
+  font-size: 1.05rem;
+  line-height: 2;
+  color: #fbcfe8;
+  animation: fadeIn 1s ease;
+}
+
+footer {
+  margin-top: 35px;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="stars"></div>  <div class="container">
+    <h1>لـ منه 🤍</h1><p class="subtitle">
+  يمكن تكوني تايهة شوية دلوقتي… بس ده ميغيرش أي حاجة بالنسبالي.
+</p>
+
+<div class="heart">♥</div>
+
+<div class="message">
+  أنا مش بحبك عشان كل حاجة كاملة…
+  <br><br>
+  أنا بحبك عشان انتي <span class="highlight">انتي</span>.
+  <br><br>
+  حتى في وقت فقدان الشغف… حتى لما تكوني مش قادرة تعبري… حتى لما تسكتي أو تتجاهليني ساعات…
+  أنا لسه شايف نفس البنت اللي وجودها بيغير يومي كله.
+  <br><br>
+  ومش لازم تكوني فاهمة ليه أنا بحبك… لأن الحب مش امتحان ليه إجابة نموذجية.
+  <br><br>
+  أنا بس مرتاح معاكي.
+  بحب ضحكتك، طريقتك، وجودك، وحتى عيوبك اللي انتي شايفاها مشاكل.
+  <br><br>
+  ومش مستني منك تكوني مثالية… أنا بس عايزك تبقي بخير.
+</div>
+
+<button onclick="showMessage()">افتحي الرسالة الأخيرة</button>
+
+<div class="hidden-message" id="extraMessage">
+  ولو قلبك تعبان دلوقتي… فأنا مش همشي.
+  <br>
+  أنا موجود، حتى في أسوأ نسخة من أيامك.
+  <br><br>
+  — أحمد
+</div>
+
+<footer>
+  معمول بحب مخصوص ليكي ✨
+</footer>
+
+  </div>  <script>
+    function showMessage() {
+      document.getElementById('extraMessage').style.display = 'block';
+    }
+
+    const starsContainer = document.querySelector('.stars');
+
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      starsContainer.appendChild(star);
+    }
+  </script></body>
+</html>
